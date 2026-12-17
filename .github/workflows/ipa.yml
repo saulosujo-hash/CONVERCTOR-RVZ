@@ -1,0 +1,10 @@
+name: IPA
+on: [push, workflow_dispatch]
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m venv v && . v/bin/activate && pip install numpy pillow && sh ios/build.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: Engine-ipa, path: Engine.ipa }
