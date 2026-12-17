@@ -8,7 +8,12 @@ jobs:
       - id: raiz
         run: |
           F=$(find . -name conv.py -not -path './.git/*' | head -1)
-          if [ -z "$F" ]; then echo "conv.py nao encontrado: suba o projeto inteiro no repositorio"; ls -R | head -50; exit 1; fi
+          if [ -z "$F" ]; then
+            Z=$(find . -name engine-android.zip -not -path './.git/*' | head -1)
+            if [ -z "$Z" ]; then echo "nem conv.py nem engine-android.zip no repositorio"; ls -R | head -50; exit 1; fi
+            unzip -q -o "$Z" -d "$RUNNER_TEMP/proj"
+            F=$(find "$RUNNER_TEMP/proj" -name conv.py | head -1)
+          fi
           echo "dir=$(dirname "$F")" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
